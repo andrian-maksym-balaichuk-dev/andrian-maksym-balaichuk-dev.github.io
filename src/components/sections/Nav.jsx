@@ -15,6 +15,19 @@ export function Nav() {
     ['Contact',    '#contact',        'Mail'],
   ];
 
+  const linksRef = useRef(null);
+  const [marker, setMarker] = useState(null);
+  useEffect(() => {
+    const measure = () => {
+      const el = linksRef.current?.querySelector('[aria-current]');
+      setMarker(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [active]);
+
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
   const dismiss = () => { setOpen(false); menuButtonRef.current?.focus(); };
@@ -54,13 +67,23 @@ export function Nav() {
     <header className="fixed top-0 left-0 right-0 z-40">
       <div className="border-b border-white/10 bg-[#07090f]/90 backdrop-blur">
         <nav className="container-narrow h-16 flex items-center gap-4">
-          <a href="#top" className="text-sm font-semibold tracking-tight truncate">{PROFILE.name}</a>
-          <div className="ml-auto hidden lg:flex items-center gap-1 text-[13px]">
+          <a href="#top" className="flex items-baseline min-w-0 text-sm font-semibold tracking-tight">
+            <span className="truncate">{PROFILE.name}</span>
+            {active && active !== 'top' && (
+              <span key={active} aria-hidden="true" className="ns hidden sm:inline font-mono font-normal text-[color:var(--accent)]">::{active}</span>
+            )}
+          </a>
+          <div ref={linksRef} className="relative ml-auto hidden lg:flex items-center gap-1 text-[13px]">
+            {marker && (
+              <span aria-hidden="true" className="nav-marker" style={{ transform: `translateX(${marker.x}px)`, width: marker.w }}>
+                <b>&lt;</b><b>&gt;</b>
+              </span>
+            )}
             {links.map(([label, href]) => {
               const isActive = active === href.slice(1);
               return (
                 <a key={href} href={href} aria-current={isActive ? 'true' : undefined}
-                   className={`px-3 py-5 border-b-2 transition-colors ${isActive ? 'border-[color:var(--accent)] text-white' : 'border-transparent text-[color:var(--ink-dim)] hover:text-white'}`}>
+                   className={`px-3 py-5 transition-colors ${isActive ? 'text-white' : 'text-[color:var(--ink-dim)] hover:text-white'}`}>
                   {label}
                 </a>
               );
@@ -95,9 +118,9 @@ export function Nav() {
               </div>
               <div className="h-px bg-white/8 mx-2 my-1" />
               <div className="grid grid-cols-2 gap-2 py-1">
-                {links.map(([label, href]) => (
-                  <a key={href} href={href} onClick={() => setOpen(false)}
-                     className="px-4 py-3 rounded-full text-center text-[14px] font-medium tracking-tight hover:bg-white/[0.07] transition border border-white/[0.06] hover:border-white/[0.14] text-[color:var(--ink-dim)] hover:text-white">
+                {links.map(([label, href], i) => (
+                  <a key={href} href={href} onClick={() => setOpen(false)} style={{ animationDelay: `${i * 35}ms` }}
+                     className={`${i % 2 ? 'enter-right' : 'enter-left'} px-4 py-3 rounded-full text-center text-[14px] font-medium tracking-tight hover:bg-white/[0.07] transition border border-white/[0.06] hover:border-white/[0.14] text-[color:var(--ink-dim)] hover:text-white`}>
                     {label}
                   </a>
                 ))}
