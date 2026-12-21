@@ -39,7 +39,9 @@ export function initCodeSpace() {
       const x = w / 2 + (p.x * w * 0.35) / p.z - mx * (1 - p.z) * 40;
       const y = h / 2 + (p.y * h * 0.35) / p.z - my * (1 - p.z) * 40;
       // fade in from the distance and out again before passing the viewer
-      const alpha = Math.min(1, (1 - p.z) * 3, (p.z - 0.15) * 5) * 0.45;
+      // quieter behind the text column than at the screen edges
+      const edge = Math.min(1, Math.abs(x - w / 2) / (w * 0.45));
+      const alpha = Math.min(1, (1 - p.z) * 3, (p.z - 0.15) * 5) * (0.1 + 0.35 * edge * edge);
       ctx.font = `${Math.round(6 + 7 / p.z)}px 'JetBrains Mono', monospace`;
       ctx.fillStyle = `rgba(110, 175, 255, ${Math.max(0, alpha)})`;
       ctx.fillText(p.text, x, y);
