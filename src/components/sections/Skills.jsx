@@ -10,7 +10,7 @@ export function Skills() {
         <SectionHeader
           eyebrow="03 — Skills"
           title="Depth where it matters. Breadth where it ships."
-          kicker="The toolbox I reach for. Levels are honest self-assessments — anything ≥85 means I'd be comfortable owning the area on day one."
+          kicker="The toolbox I reach for. Levels are honest self-assessments."
         />
         <div className="grid md:grid-cols-2 gap-5">
           {SKILLS.map((g, gi) => (

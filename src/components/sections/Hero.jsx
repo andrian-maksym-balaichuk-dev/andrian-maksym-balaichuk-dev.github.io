@@ -29,10 +29,6 @@ export function Hero() {
           <div className="md:col-span-8 lg:col-span-7 flex flex-col gap-7 reveal">
 
             <div className="flex flex-wrap gap-2">
-              <span className="chip chip-mono">
-                <span className="chip-dot pulse-dot" style={{ background: 'oklch(0.82 0.14 150)', boxShadow: '0 0 10px oklch(0.82 0.14 150)' }} />
-                {PROFILE.available}
-              </span>
               <Chip icon="MapPin">{PROFILE.location}</Chip>
               <span className="chip chip-mono"><Icon name="Cpu" size={11} /> {PROFILE.role}</span>
             </div>
@@ -72,12 +68,6 @@ export function Hero() {
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
-                </div>
-                <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                  <span className="chip chip-mono text-[9px]" style={{ background: 'rgba(6,7,11,0.82)', backdropFilter: 'blur(8px)', padding: '2px 7px' }}>
-                    <span className="chip-dot pulse-dot" style={{ background: 'oklch(0.82 0.14 150)', boxShadow: '0 0 8px oklch(0.82 0.14 150)', width: '5px', height: '5px' }} />
-                    online
-                  </span>
                 </div>
               </div>
             </div>
@@ -151,12 +141,6 @@ export function Hero() {
                     style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                   <div className="absolute inset-x-0 bottom-0 h-20 pointer-events-none" style={{ background: 'linear-gradient(180deg, transparent, rgba(0,0,0,0.5))' }} />
-                  <div className="absolute left-4 bottom-4 right-4 flex items-end justify-end gap-3 pointer-events-none">
-                    <div className="chip chip-mono" style={{ background: 'rgba(0,0,0,0.4)' }}>
-                      <span className="chip-dot pulse-dot" style={{ background: 'oklch(0.82 0.14 150)', boxShadow: '0 0 10px oklch(0.82 0.14 150)' }} />
-                      online
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>

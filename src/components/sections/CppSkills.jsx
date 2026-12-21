@@ -11,7 +11,7 @@ export function CppSkills() {
         <SectionHeader
           eyebrow="04 — Main C++ skills"
           title="What I actually do in C++ — in depth."
-          kicker="The places C++ shows up in my day-to-day work, and the techniques I reach for first. This is the skill set I'd bring to a senior role on day one."
+          kicker="The places C++ shows up in my day-to-day work, and the techniques I reach for first."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {CPP_PILLARS.map((p, i) => (

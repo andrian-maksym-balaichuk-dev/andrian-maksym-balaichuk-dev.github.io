@@ -21,15 +21,14 @@ export function Contact() {
             {/* Left — text + buttons */}
             <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
               <div className="flex items-center gap-3">
-                <span className="chip-dot" style={{ background: 'oklch(0.82 0.14 150)', boxShadow: '0 0 10px oklch(0.82 0.14 150)' }} />
+                <span className="chip-dot" />
                 <span className="eyebrow">09 — Contact</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1]">
-                Let's build something that holds up{' '}
-                <span className="text-[color:var(--ink-dim)]">at three in the morning.</span>
+                Get in touch
               </h2>
               <p className="text-[14px] sm:text-[15px] text-[color:var(--ink-dim)] max-w-xl">
-                Best way to reach me is email. I'm currently weighing staff and principal opportunities — happy to chat about consulting too.
+                For questions about C++ tooling, routing or SDK integration, email me or connect on LinkedIn.
               </p>
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1">
                 <a href={`mailto:${email}`} className="btn btn-primary min-w-0 max-w-full">

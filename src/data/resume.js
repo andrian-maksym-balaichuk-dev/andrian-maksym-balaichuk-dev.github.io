@@ -11,7 +11,6 @@ export const PROFILE = {
   linkedinUrl: "https://www.linkedin.com/in/andrian-maksym-balaichuk/",
   website: "",
   yearsExp: 4,
-  available: "Open to senior C++ roles",
   headline: "High-performance C++ engineer building production-grade backend systems.",
   summary:
     "Senior C++ engineer focused on high-performance backend systems — modern C++20/23, concurrency, algorithms, and clean architecture. I design APIs, build the routing engines and SDKs production runs on, and treat performance like a first-class feature.",
