@@ -21,7 +21,7 @@ npm run build && npm run preview     # check the production build
 |---|---|
 | `src/data/resume.js` | All résumé content. Edit this to update the site. |
 | `src/components/sections/` | One component per page section |
-| `src/components/ui/` | Shared pieces: `Section`, `Icon`, `Tag` |
+| `src/components/ui/` | Shared pieces: `Section`, `Icon`, `Tag`, `ForkRoad` |
 | `src/index.css` | Design tokens and the few custom styles |
 | `public/` | Photo, favicon, CV |
 

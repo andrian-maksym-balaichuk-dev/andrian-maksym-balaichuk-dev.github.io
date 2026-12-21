@@ -56,6 +56,14 @@ body {
   to   { transform: translateY(0); opacity: 1; }
 }
 
+/* ---------- 3D fork road ---------- */
+.road-scene { perspective: 700px; height: 220px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+.road-plane { display: block; width: min(100%, 640px); height: auto; margin: -150px auto 0; transform: rotateX(52deg); transform-origin: 50% 100%; overflow: visible; }
+.road-light { stroke: #fff; stroke-dasharray: 9 200; stroke-dashoffset: 9; animation: road-run 2.8s linear infinite; }
+@keyframes road-run { to { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce) { .road-light { display: none; } }
+@media (min-width: 768px) { .road-scene { height: 300px; } .road-plane { margin-top: -200px; } }
+
 /* ---------- Scroll progress ---------- */
 .scroll-bar {
   position: fixed; top: 0; left: 0; height: 2px; width: 0%;

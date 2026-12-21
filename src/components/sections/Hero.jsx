@@ -1,5 +1,6 @@
 import { PROFILE } from '../../data/resume';
 import { Icon } from '../ui/Icon';
+import { ForkRoad } from '../ui/ForkRoad';
 
 export function Hero() {
   const split = PROFILE.name.lastIndexOf(' ');
@@ -26,6 +27,7 @@ export function Hero() {
         <img src="/photo.png" alt={PROFILE.name} width="420" height="420"
              className="order-first lg:order-none w-32 h-32 sm:w-44 sm:h-44 lg:w-full lg:h-auto lg:max-w-[420px] lg:justify-self-end aspect-square rounded-2xl object-cover border border-white/15" />
       </div>
+      <ForkRoad />
     </section>
   );
 }
