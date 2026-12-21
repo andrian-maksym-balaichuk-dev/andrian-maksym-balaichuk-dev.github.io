@@ -49,16 +49,13 @@ npm run preview   # preview the dist/ build locally
 │   ├── data/
 │   │   └── resume.js           # all resume content — edit this to update the site
 │   ├── hooks/
-│   │   ├── useReveal.js        # intersection-observer scroll reveal
-│   │   ├── useTypewriter.js    # typewriter effect for hero phrases
-│   │   ├── useSpotlight.js     # mouse-tracking glow on cards
-│   │   └── useTilt.js          # 3-D card tilt on hover
+│   │   └── useReveal.js        # intersection-observer scroll reveal
 │   ├── effects/
-│   │   └── background.js       # vanilla JS: scroll bar, smooth scroll, floating C++ snippets
+│   │   └── background.js       # vanilla JS: scroll bar, background C++ snippets
 │   ├── components/
-│   │   ├── ui/                 # Icon, GlassCard, Chip, Tag, Meter, Counter, SectionHeader, Spotlight
-│   │   └── sections/           # Nav, Hero, About, Experience, Skills, CppSkills,
-│   │                           # Projects, Education, Achievements, Certifications, Contact, Footer
+│   │   ├── ui/                 # Icon, GlassCard, Tag, SectionHeader
+│   │   └── sections/           # Nav, Hero, Projects, Experience, Skills, About,
+│   │                           # Education, Certifications, Contact, Footer
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css               # Tailwind directives + all custom CSS
@@ -78,13 +75,13 @@ It exports named constants — edit them and the site updates automatically on n
 
 | Export | What it controls |
 |---|---|
-| `PROFILE` | Name, role, location, contact links, headline, summary |
+| `PROFILE` | Name, role, location, contact links, summary |
 | `EXPERIENCE` | Work history — companies, roles, bullets, stack tags |
-| `SKILLS` | Skill groups with proficiency levels (0–100) |
-| `PROJECTS` | Project cards — name, description, tags, GitHub URL |
+| `SKILLS` | Skill areas with the work that backs each one |
+| `PROJECTS` | Featured project cards — problem, detail, code example, GitHub URL |
 | `EDUCATION` | Degrees, institutions, periods |
-| `ACHIEVEMENTS` | Highlights section cards |
-| `CPP_PILLARS` | Deep C++ skills section — eight pillars with bullets |
+| `TOOLBOX` | One-line tool list |
+| `OTHER_PROJECTS` | Secondary project links |
 | `TOP_CERTS` | Featured certifications shown by default |
 | `CERTIFICATIONS` | Full certification list shown on expand |
 
