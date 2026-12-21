@@ -10,7 +10,14 @@ export const PROFILE = {
   linkedinUrl: "https://www.linkedin.com/in/andrian-maksym-balaichuk/",
   website: "",
   summary:
-    "I own lane guidance in Sygic’s C++ navigation SDK, from architecture through integration and regression testing. I also investigate routing performance for cars and trucks and maintain the JNI bindings used by Android apps. In my public projects, I set up AI coding agents with written rules for code, tests and verification.",
+    "I’m a Senior C++ Software Engineer specializing in performance-critical software. I work on routing algorithms, cross-platform SDKs and backend services, with a background in embedded systems.",
+  about: [
+    "At Sygic, part of Eurowag, my work spans map data processing, graph search, API design and Android integration through JNI. I investigate where the routing engine spends time and how changes affect the routes drivers get. For trucks, that means testing how the engine handles vehicle dimensions, access restrictions and live traffic.",
+    "I own features from architecture through implementation, integration and regression testing. One example is the lane guidance module, where I designed how the SDK turns map and route data into lane recommendations at complex junctions.",
+    "At BSH Drives and Pumps, I developed embedded software for home appliances, built Conan-based tooling for hardware support packages and mentored junior engineers.",
+    "Outside work, I build C++ tools and libraries. My public projects include anpcx for builds and dependency management, function_wrapper for multi-signature callables and AsmStudio for exploring how programs are optimized and executed.",
+    "In those projects I also set up AI coding agents with written rules for code, tests and verification, and I keep learning agent automation.",
+  ],
 };
 
 export const EXPERIENCE = [
@@ -88,12 +95,6 @@ export const SKILLS = [
 ];
 
 export const TOOLBOX = "C++17 / 20 / 23 · STL · Boost · CMake · Conan · Google Test · Git · Linux · Python · SQL · Kubernetes · Helm · Azure";
-
-export const PRINCIPLES = [
-  { title: "Own it end to end",       text: "In lane guidance I own architecture and interface design, implementation, integration and regression testing." },
-  { title: "Measure, then decide",    text: "I compare routing changes on repeatable routes: calculation time, road selection and restriction compliance." },
-  { title: "AI agents with rules",    text: "I use coding agents under written rules. My C++ template and anpcx carry agent instructions and skills for style, tests, commits and verification." },
-];
 
 // Examples follow each repository's README; the AsmStudio IR and result are real output.
 export const PROJECTS = [

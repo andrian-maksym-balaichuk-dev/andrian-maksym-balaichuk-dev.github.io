@@ -75,12 +75,11 @@ It exports named constants — edit them and the site updates automatically on n
 
 | Export | What it controls |
 |---|---|
-| `PROFILE` | Name, role, location, contact links, summary |
+| `PROFILE` | Name, role, location, contact links, summary, about text |
 | `EXPERIENCE` | Work history — companies, roles, bullets, stack tags |
 | `SKILLS` | Skill areas with the work that backs each one |
 | `PROJECTS` | Featured project cards — problem, detail, code example, GitHub URL |
 | `EDUCATION` | Degrees, institutions, periods |
-| `PRINCIPLES` | "How I work" cards |
 | `TOOLBOX` | One-line tool list |
 | `OTHER_PROJECTS` | Secondary project links |
 | `TOP_CERTS` | Featured certifications shown by default |
