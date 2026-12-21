@@ -173,6 +173,27 @@ cmake --workflow --preset release`,
   },
 ];
 
+// From anpcx docs/ARCHITECTURE.md and docs/performance/BENCHMARKS.md. Update both together.
+export const CASE_STUDY = {
+  title: "Case study: skipping work safely in anpcx",
+  problem: "Unchanged dependencies should cost almost nothing, yet asking Conan to install them again takes a noticeable pause on every run.",
+  decisions: [
+    "Record the inputs of each step. If they are unchanged, do not start Conan or configure at all.",
+    "Coordinate separate anpcx processes with advisory file locks, taken in a fixed order.",
+    "Compose components at compile time and select them at run time. A test enforces which module may include which.",
+  ],
+  tradeoff: "The gain comes from not starting Conan, not from a faster Conan: it re-checks things on each run that anpcx takes from its record. A no-op build is also slower than calling Ninja directly.",
+  results: [
+    ["Unchanged dependencies: conan install", "229.4 ms"],
+    ["Unchanged dependencies: anpcx sync",    "3.3 ms"],
+    ["No-op build: ninja",                    "4.4 ms"],
+    ["No-op build: anpcx build",              "7.3 ms"],
+    ["No-op build: cmake --build",            "10.0 ms"],
+  ],
+  method: "Medians of 30 runs with fmt and warm caches, Apple M4, 13 December 2026, with other applications running.",
+  source: "https://github.com/andrian-maksym-balaichuk-dev/anpcx/blob/main/docs/performance/BENCHMARKS.md",
+};
+
 export const OTHER_PROJECTS = [
   { name: "string_math", url: "https://github.com/andrian-maksym-balaichuk-dev/string_math" },
 ];
