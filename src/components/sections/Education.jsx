@@ -5,12 +5,11 @@ import { Icon } from '../ui/Icon';
 
 export function Education() {
   return (
-    <section id="education" className="relative py-14 sm:py-20 md:py-28">
+    <section id="education" className="relative py-12 sm:py-16 md:py-20">
       <div className="container-narrow">
         <SectionHeader
-          eyebrow="06 — Education"
+          eyebrow="05 — Education"
           title="Where the fundamentals came from."
-          kicker="Three institutions across Ukraine and Slovakia — software engineering foundations, then computer science, now a master's, all in parallel with full-time work."
         />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {EDUCATION.map((e, i) => (
@@ -25,8 +24,6 @@ export function Education() {
                 </div>
               </div>
               <div className="font-mono text-[11px] text-[color:var(--ink-muted)] tracking-wider uppercase mt-3">{e.period}</div>
-              <div className="divider my-4" />
-              <p className="text-[13px] text-[color:var(--ink-dim)] leading-relaxed flex-1">{e.note}</p>
             </GlassCard>
           ))}
         </div>

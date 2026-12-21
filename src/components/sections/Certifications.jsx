@@ -19,9 +19,9 @@ export function Certifications() {
   const [showAll, setShowAll] = useState(false);
 
   return (
-    <section id="certifications" className="relative py-14 sm:py-20 md:py-28">
+    <section id="certifications" className="relative py-12 sm:py-16 md:py-20">
       <div className="container-narrow">
-        <SectionHeader eyebrow="08 — Certifications" title="What I've studied to get here." />
+        <SectionHeader eyebrow="06 — Certifications" title="What I've studied to get here." />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {TOP_CERTS.map((c, i) => (
@@ -43,7 +43,7 @@ export function Certifications() {
             {CERTIFICATIONS.length} total · {TOP_CERTS.length} above
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button onClick={() => setShowAll(v => !v)} className="btn btn-glass !py-2 !px-4 !text-[13px]">
+            <button onClick={() => setShowAll(v => !v)} aria-expanded={showAll} className="btn btn-glass !py-2 !px-4 !text-[13px]">
               <Icon name={showAll ? 'ChevronUp' : 'ChevronDown'} size={14} />
               {showAll ? 'Hide full list' : `Show all ${CERTIFICATIONS.length}`}
             </button>

@@ -22,7 +22,7 @@ export function Contact() {
             <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
               <div className="flex items-center gap-3">
                 <span className="chip-dot" />
-                <span className="eyebrow">09 — Contact</span>
+                <span className="eyebrow">07 — Contact</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1]">
                 Get in touch

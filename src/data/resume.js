@@ -1,6 +1,5 @@
 export const PROFILE = {
   name: "Andrian-Maksym Balaichuk",
-  shortName: "Andrian Balaichuk",
   role: "Senior C++ Software Engineer",
   location: "Bratislava, Slovakia",
   email: "adiukraine211@gmail.com",
@@ -10,38 +9,37 @@ export const PROFILE = {
   linkedin: "linkedin.com/in/andrian-maksym-balaichuk",
   linkedinUrl: "https://www.linkedin.com/in/andrian-maksym-balaichuk/",
   website: "",
-  yearsExp: 4,
-  headline: "High-performance C++ engineer building production-grade backend systems.",
   summary:
-    "Senior C++ engineer focused on high-performance backend systems — modern C++20/23, concurrency, algorithms, and clean architecture. I design APIs, build the routing engines and SDKs production runs on, and treat performance like a first-class feature.",
-  hero_chips: [
-    "C++20 / 23",
-    "Concurrency",
-    "Algorithms",
-    "Backend APIs",
-    "Linux",
-    "Kubernetes",
-  ],
+    "I own lane guidance in Sygic’s C++ navigation SDK, from architecture through integration and regression testing. I also investigate routing performance for cars and trucks and maintain the JNI bindings used by Android apps. In my public projects, I set up AI coding agents with written rules for code, tests and verification.",
 };
 
 export const EXPERIENCE = [
   {
     company: "Sygic / Eurowag",
     location: "Bratislava, Slovakia",
-    blurb:
-      "Global navigation software company. I work on the core C++ navigation and routing engine, the public SDK that ships into partner apps and embedded integrations, and the backend services around them.",
+    blurb: "Global navigation software company.",
     positions: [
       {
-        role: "Middle / Senior C++ Software Engineer",
-        period: "07/2025 — Present",
+        role: "Senior C++ Developer (Sygic)",
+        period: "08/2026 — Present",
         current: true,
         bullets: [
-          "Own components of the routing engine end-to-end — graph data structures, traversal algorithms, route reconstruction, serialization paths.",
-          "Develop and maintain the Sygic C++ SDK consumed by external mobile applications and embedded integrations — stable public API, careful binary contract.",
-          "Design routing-related backend services with a focus on clean contracts, multi-threaded execution, and predictable production behaviour.",
-          "Build map-processing algorithms and data pipelines feeding the navigation stack.",
+          "Own the lane guidance module in Sygic’s C++ SDK, from architecture and interface design through implementation, integration and regression testing.",
+          "Designed the pipeline that turns route and map data into lane recommendations and 3D guidance at exits, forks and merges. Define how it handles incomplete lane connections and when guidance changes.",
+          "Profile graph traversal and evaluate routing changes for cars and trucks. Compare calculation time, road selection and restriction compliance on repeatable routes with traffic and vehicle constraints.",
+          "Maintain JNI bindings for Java and Kotlin apps. Diagnose native memory and object lifetime issues at the C++ boundary.",
         ],
-        stack: ["C++20 / 23", "Routing engine", "Public SDK", "Backend services", "Linux", "Boost"],
+        stack: ["C++", "Lane guidance", "Routing", "JNI", "Java / Kotlin"],
+      },
+      {
+        role: "Middle C++ Developer (Sygic)",
+        period: "07/2025 — 08/2026",
+        bullets: [
+          "Developed and profiled C++ graph traversal and route reconstruction algorithms.",
+          "Extended routing APIs and investigated failures across the core engine and backend services.",
+          "Transformed geographic datasets into indexed routing data and automated map processing and delivery through CI/CD pipelines.",
+        ],
+        stack: ["C++", "Graph algorithms", "Routing APIs", "CI/CD"],
       },
     ],
   },
@@ -56,7 +54,8 @@ export const EXPERIENCE = [
         period: "06/2024 — 07/2025",
         bullets: [
           "Owned critical embedded C++ components end-to-end — design, implementation, performance, and long-term maintainability.",
-          "Built a custom BSP / HAL package manager on top of Conan to set up and pack hardware-support modules cleanly into downstream projects.",
+          "Designed and maintained a BSP / HAL layer: C++ abstractions over GPIO, I²C/SPI, timers and non-volatile storage, keeping product code portable across SoC revisions.",
+          "Built a custom BSP / HAL package manager on top of Conan that sets up, versions and packs hardware-support modules into downstream projects.",
           "Contributed to appliance UX / UI for kitchen devices — coffee machines, fridges — running on constrained hardware.",
           "Mentored junior developers, drove code-review standards, and resolved production-grade bugs across assigned modules.",
         ],
@@ -77,130 +76,98 @@ export const EXPERIENCE = [
 ];
 
 export const SKILLS = [
-  {
-    group: "Modern C++",
-    items: [
-      { name: "C++20 / 23", level: 92 },
-      { name: "Template metaprogramming", level: 86 },
-      { name: "Concurrency (atomics, async)", level: 84 },
-      { name: "Memory & lifetime mgmt", level: 90 },
-      { name: "STL · Boost (Asio, Spirit)", level: 88 },
-    ],
-  },
-  {
-    group: "Backend & Systems",
-    items: [
-      { name: "RESTful service design", level: 86 },
-      { name: "Algorithms & data structures", level: 88 },
-      { name: "Software architecture", level: 82 },
-      { name: "Multi-threaded services", level: 85 },
-      { name: "Performance optimisation", level: 86 },
-    ],
-  },
-  {
-    group: "Infra & DevOps",
-    items: [
-      { name: "Linux", level: 86 },
-      { name: "Kubernetes · Helm", level: 76 },
-      { name: "Azure", level: 72 },
-      { name: "CI/CD pipelines", level: 80 },
-      { name: "CMake · Makefile", level: 88 },
-    ],
-  },
-  {
-    group: "Tooling & Practice",
-    items: [
-      { name: "Git (advanced workflows)", level: 92 },
-      { name: "Google Test · profiling", level: 84 },
-      { name: "Python · SQL", level: 76 },
-      { name: "Jira · Bitbucket · Scrum", level: 88 },
-      { name: "Code review & mentorship", level: 84 },
-    ],
-  },
+  { area: "Android integration", evidence: "JNI bindings and native object lifetime" },
+  { area: "Lane guidance",       evidence: "architecture, interfaces and regression testing of a C++ SDK module" },
+  { area: "Routing performance", evidence: "graph traversal profiling and route comparison for cars and trucks" },
+  { area: "Map data",            evidence: "geographic datasets indexed for routing, delivered through CI/CD" },
+  { area: "Embedded tooling",    evidence: "Conan packaging for board support modules" },
+  { area: "Hardware interfaces", evidence: "C++ layer over GPIO, I²C/SPI, timers and non-volatile storage" },
+  { area: "Library design",      evidence: "multi-signature type erasure in function_wrapper" },
+  { area: "AI coding agents",    evidence: "repository rules and task skills for C++ style, tests, commits and verification" },
+  { area: "Mentoring",           evidence: "code reviews and junior developer support at BSH" },
 ];
 
+export const TOOLBOX = "C++17 / 20 / 23 · STL · Boost · CMake · Conan · Google Test · Git · Linux · Python · SQL · Kubernetes · Helm · Azure";
+
+// Examples follow each repository's README; the AsmStudio IR and result are real output.
 export const PROJECTS = [
   {
-    name: "Sygic — Routing & Navigation Engine",
-    url: null,
-    tagline: "Core C++ components powering production GPS routing.",
-    description:
-      "Work on the routing and navigation engine that runs inside Sygic / Eurowag products — optimised graph traversal, route reconstruction, serialization, and the performance plumbing around it. Production budgets measured in milliseconds; correctness measured in detours.",
-    tags: ["C++20", "Algorithms", "Routing", "Perf"],
-    metric: { value: "engine", label: "production navigation" },
-  },
-  {
-    name: "Sygic SDK",
-    url: null,
-    tagline: "Public C++ SDK shipped into apps and embedded integrations.",
-    description:
-      "Develop and maintain the SDK consumed by external mobile applications and embedded platforms. Stable public API, careful binary contract, and a lot of attention to what gets exposed and what stays private.",
-    tags: ["C++20", "SDK", "API design", "Embedded"],
-    metric: { value: "SDK", label: "partner-facing" },
-  },
-  {
-    name: "Sygic — Routing Backend APIs",
-    url: null,
-    tagline: "Backend services around the routing engine.",
-    description:
-      "Design and maintain routing-related backend APIs — clean contracts, multi-threaded service code, careful error semantics, and the boring reliability that lets the rest of the platform sleep at night.",
-    tags: ["C++", "REST", "Backend", "Concurrency"],
-    metric: { value: "APIs", label: "service contracts" },
-  },
-  {
-    name: "Sygic — Map Data Pipelines",
-    url: null,
-    tagline: "Algorithms and pipelines for map processing at scale.",
-    description:
-      "Build map-processing algorithms and data pipelines feeding the navigation stack — turning raw geographic data into the indexed structures the routing engine consumes.",
-    tags: ["C++", "Data pipelines", "Algorithms"],
-    metric: { value: "GBs", label: "map data / build" },
-  },
-  {
-    name: "BSH — BSP / HAL layer",
-    url: null,
-    tagline: "C++ wrapper around base hardware calls for appliance platforms.",
-    description:
-      "Designed and maintained a Board Support Package layer for BSH appliance platforms — clean C++ abstractions over low-level chip APIs (GPIO, I²C/SPI, timers, NV storage). Stable boundary that lets the product code stay portable across SoC revisions.",
-    tags: ["C++17", "BSP / HAL", "Embedded", "Drivers"],
-    metric: { value: "HAL", label: "hw abstraction" },
-  },
-  {
-    name: "BSH — Appliance UX / UI",
-    url: null,
-    tagline: "C++ UI for kitchen devices — coffee machines, fridges, ovens.",
-    description:
-      "Built UX/UI components for BSH kitchen appliance screens. Responsive layouts on constrained hardware, careful input/state machines, and the kind of polish customers don't notice — which is the point.",
-    tags: ["C++", "Embedded UI", "State machines"],
-    metric: { value: "kitchen", label: "appliance screens" },
-  },
-  {
-    name: "BSH — Package Manager",
-    url: null,
-    tagline: "Conan-based mechanism to set up and pack BSP modules end-to-end.",
-    description:
-      "Built on top of Conan: a thin custom layer that handles the BSP-specific setup, packaging, and project bootstrap that vanilla Conan didn't cover cleanly. Versioned hardware-support bundles ship into downstream project trees with a single command — no more manual copy-paste between teams.",
-    tags: ["C++", "Conan", "Packaging", "CMake"],
-    metric: { value: "pkg", label: "BSP bundles" },
+    name: "anpcx",
+    url: "https://github.com/andrian-maksym-balaichuk-dev/anpcx",
+    status: "In development · unreleased",
+    problem: "Aiming to be for C++ what uv is for Python: one tool to create, add dependencies, build, run and test.",
+    detail: "Drives CMake or Meson, Ninja or Make, Conan or vcpkg, and ccache or sccache, with no changes to an existing repository. When nothing changed, it skips configure and Conan.",
+    examples: [
+`anpcx init hello
+cd hello
+anpcx add fmt    # install and lock
+anpcx run        # build and run
+anpcx test`,
+    ],
   },
   {
     name: "function_wrapper",
     url: "https://github.com/andrian-maksym-balaichuk-dev/function_wrapper",
-    tagline: "Header-only C++ library for type-erased callables with multiple declared signatures.",
-    description:
-      "Multi-signature dispatch, deterministic ranking policy, strict noexcept binding, SBO, copyable and move-only ownership, plus a non-owning function_ref. C++17 runtime floor with extra constexpr support in C++20+. CMake package and Conan recipe.",
-    tags: ["C++17 / 20", "Header-only", "CMake", "Conan"],
-    metric: { value: "fw", label: "header-only lib" },
+    status: "Header-only · C++17",
+    problem: "One stored callable, multiple declared signatures.",
+    detail: "The signature is picked at compile time: exact match ranks first, then reference and cv binding, then conversions. A noexcept signature accepts only nothrow-invocable targets. Copyable, move-only and non-owning (function_ref) variants cover ownership.",
+    examples: [
+`fw::function_wrapper<
+    int(int, int),
+    float(float, float)>
+add = [](auto a, auto b) {
+    return a + b;
+};
+
+int   r1 = add(1, 2);
+float r2 = add(1.f, 2.f);`,
+    ],
   },
   {
-    name: "string_math",
-    url: "https://github.com/andrian-maksym-balaichuk-dev/string_math",
-    tagline: "Experimental C++ library — currently in active development.",
-    description:
-      "Personal C++ project at the string / math intersection. CMake-driven, tested, and structured for fast iteration.",
-    tags: ["C++", "CMake", "WIP"],
-    metric: { value: "WIP", label: "active dev" },
+    name: "AsmStudio",
+    url: "https://github.com/andrian-maksym-balaichuk-dev/asm_studio",
+    status: "Compiler playground",
+    problem: "Makes the path from source to control flow and execution visible.",
+    detail: "Programs lower to a shared IR. The simulator steps through its basic blocks; this loop takes 99 steps and returns 45.",
+    examples: [
+`// sum 0..9
+sum.whileLoop(i < int64_t(10), [&] {
+  sum.assign(total,
+    add(expr(total), expr(i)));
+  sum.assign(i,
+    add(expr(i), expr(int64_t(1))));
+});`,
+`; loop blocks of its IR
+.blk_1: ; while_cond_0
+  v4 = const 10
+  v5 = cmp.lt v1 v4
+  brtrue v5 .blk_2 else .blk_3
+.blk_2: ; while_body_0
+  v6 = add v3 v1
+  v3 = copy v6
+  v7 = const 1
+  v8 = add v1 v7
+  v1 = copy v8
+  jmp .blk_1`,
+    ],
   },
+  {
+    name: "cpp-cmake-conan",
+    url: "https://github.com/andrian-maksym-balaichuk-dev/cpp-cmake-conan",
+    status: "Project template · C++23",
+    problem: "A starting point for C++ projects, from small tools to large codebases.",
+    detail: "Library, app, tests and benchmarks with sanitizer and clang-tidy presets, CI on Linux, macOS and Windows, and Conan packaging. AGENTS.md and six skills tell coding agents how to write, test and verify changes.",
+    examples: [
+`cmake --workflow --preset debug
+cmake --workflow --preset asan
+cmake --workflow --preset tidy
+cmake --workflow --preset release`,
+    ],
+  },
+];
+
+export const OTHER_PROJECTS = [
+  { name: "string_math", url: "https://github.com/andrian-maksym-balaichuk-dev/string_math" },
 ];
 
 export const EDUCATION = [
@@ -208,29 +175,17 @@ export const EDUCATION = [
     school: "Slovak University of Technology",
     degree: "Master's, Computer Science",
     period: "Sep 2025 — Jun 2027",
-    note: "Bratislava, Slovakia. Advanced computer science — software architecture, algorithms, and systems-level topics.",
   },
   {
     school: "Technical University of Košice",
     degree: "Bachelor's, Computer Science",
     period: "Sep 2022 — May 2025",
-    note: "Košice, Slovakia. Computer science fundamentals: algorithms and data structures, OOP, operating systems, databases, networking. Coursework across C, C++, Java, Python, and C#.",
   },
   {
     school: "Ivano-Frankivsk Nat. Technical University of Oil & Gas",
     degree: "Junior Specialist, Computer Software Engineering",
     period: "Sep 2019 — May 2023",
-    note: "Ivano-Frankivsk, Ukraine. Software engineering foundations: programming, OOP, software design, and core CS fundamentals.",
   },
-];
-
-export const ACHIEVEMENTS = [
-  { icon: "Cpu",           title: "Modern C++ specialist",     note: "Production C++11 → 23 in real codebases. Templates, Concepts, atomics — used in anger, not just on slides." },
-  { icon: "Compass",       title: "Sygic SDK & routing engine", note: "Contributing to the core routing engine and the public SDK that ships into partner apps and embedded platforms." },
-  { icon: "Package",       title: "Open-source author",        note: "function_wrapper, asm_studio, string_math — header-only and full C++ projects, on GitHub under my handle." },
-  { icon: "Users",         title: "Mentor to juniors",         note: "Supported junior developers at BSH — code reviews, pairing, and lifting the floor on engineering practice." },
-  { icon: "Layers",        title: "Argon team contributor",    note: "Part of Argon (argonteam.org) — small Slovakia-based team shipping tools like Seedfast CLI." },
-  { icon: "GraduationCap", title: "Studying while shipping",   note: "Full-time engineering alongside an informatics degree — four years, no gaps in either." },
 ];
 
 export const TOP_CERTS = [
@@ -277,55 +232,4 @@ export const CERTIFICATIONS = [
   { name: "Programming Foundations: Fundamentals",                          issuer: "LinkedIn"     },
   { name: "Programming Foundations: Beyond the Fundamentals",               issuer: "LinkedIn"     },
   { name: "Introduction to Career Skills in Software Development",          issuer: "LinkedIn"     },
-];
-
-export const CPP_PILLARS = [
-  {
-    icon: "Cpu",
-    title: "Advanced modern C++",
-    body: "Expert-level C++11 → 23 across production codebases. Template metaprogramming with SFINAE, specialisation, and C++20 Concepts. Strong command of object lifetime, RAII, move semantics, and the performance side of memory layout.",
-    bullets: ["Templates · Concepts · SFINAE", "RAII · move semantics", "Allocator-aware design"],
-  },
-  {
-    icon: "Activity",
-    title: "Concurrency & performance",
-    body: "Multi-threaded C++ in anger — mutexes, atomics, lock-free patterns, async workflows. Profile-driven optimisation: I measure before I refactor, and I treat tail latency as a first-class concern.",
-    bullets: ["Atomics · lock-free patterns", "Async / std::async / coroutines", "Profile-driven optimisation"],
-  },
-  {
-    icon: "GitMerge",
-    title: "Algorithms & data structures",
-    body: "Solid algorithmic foundation: graphs, hash structures, trees, sorting, searching, complexity analysis. Designed optimised solutions for real workloads in routing, navigation, and map processing.",
-    bullets: ["Graphs · hash tables · trees", "Sorting · searching · traversal", "Complexity-driven design"],
-  },
-  {
-    icon: "Layers",
-    title: "Software architecture & design",
-    body: "Modular systems built on classic design patterns (Factory, Strategy, Observer, Singleton) used where they actually pay off. Advanced OOP — polymorphism, interfaces, static and dynamic dispatch. Led code reviews and clean-code standards across teams.",
-    bullets: ["GoF patterns used judiciously", "Interface-first design", "Code-review craft"],
-  },
-  {
-    icon: "Network",
-    title: "Backend development in C++",
-    body: "Designed and shipped RESTful backend services in C++ — business logic, data processing, system integration. Multi-threaded service code with attention to performance, reliability, and scalable architecture.",
-    bullets: ["RESTful service design", "Multi-threaded server code", "Stable API contracts"],
-  },
-  {
-    icon: "Wrench",
-    title: "Tooling & engineering practice",
-    body: "Production-grade tooling on top of the C++. Advanced Git workflows, CMake / Makefile, CI/CD pipelines, Google Test, plus profiling and debugging in real production systems.",
-    bullets: ["Git · CMake · CI/CD", "Google Test · sanitizers", "Profiling · debugging"],
-  },
-  {
-    icon: "Boxes",
-    title: "Libraries & frameworks",
-    body: "Extensive STL (containers, algorithms, ranges) and Boost — Filesystem, Asio, Spirit, Date_Time — used for networking, parsing, and async I/O in high-performance concurrent applications.",
-    bullets: ["STL · ranges", "Boost.Asio · Spirit · Filesystem", "Concurrent applications"],
-  },
-  {
-    icon: "ShieldCheck",
-    title: "Production engineering",
-    body: "I care about the half-second nobody else is measuring. Static analysis in CI, sanitizers in tests, latency budgets in design docs, and an unflashy preference for code that survives Monday morning.",
-    bullets: ["Static analysis in CI", "Sanitizer-clean builds", "Latency budgets"],
-  },
 ];

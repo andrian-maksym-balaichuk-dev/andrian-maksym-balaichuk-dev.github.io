@@ -6,9 +6,9 @@ import { Icon } from '../ui/Icon';
 
 export function Experience() {
   return (
-    <section id="experience" className="relative py-14 sm:py-20 md:py-28">
+    <section id="experience" className="relative py-12 sm:py-16 md:py-20">
       <div className="container-narrow">
-        <SectionHeader eyebrow="02 — Experience" title="Four+ years shipping production C++ — navigation, routing, SDKs, embedded." />
+        <SectionHeader eyebrow="02 — Experience" title="Navigation, routing and embedded C++" />
         <div className="flex flex-col gap-5">
           {EXPERIENCE.map((job, i) => (
             <GlassCard key={job.company} className="p-6 md:p-7 reveal" style={{ transitionDelay: `${i * 60}ms` }}>
