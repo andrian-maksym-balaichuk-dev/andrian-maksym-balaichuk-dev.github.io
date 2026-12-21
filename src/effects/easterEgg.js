@@ -24,7 +24,7 @@ function burst(x, y) {
   }
 }
 
-function crash() {
+export function crash() {
   const dialog = document.createElement('dialog');
   dialog.className = 'crash';
   dialog.setAttribute('aria-labelledby', 'crash-title');
