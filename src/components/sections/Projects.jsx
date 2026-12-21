@@ -3,7 +3,7 @@ import { Section } from '../ui/Section';
 import { Code } from '../ui/Code';
 import { Icon } from '../ui/Icon';
 
-const linkClass = 'inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[color:var(--accent)]/50 hover:decoration-[color:var(--accent)]';
+const linkClass = 'inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[#6ea8ff]/50 hover:decoration-[color:var(--accent)]';
 
 export function Projects() {
   const slowest = Math.max(...CASE_STUDY.results.map(([, ms]) => parseFloat(ms)));

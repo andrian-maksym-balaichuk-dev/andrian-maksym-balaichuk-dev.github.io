@@ -180,3 +180,9 @@ html { scroll-behavior: smooth; }
 
 .container-narrow { max-width: 1180px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
 .reveal.card-hover { transition: opacity .5s ease, transform .5s ease, translate .25s, box-shadow .25s; }
+
+.toggle { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); }
+.toggle button { padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink-dim); transition: background-color .2s, color .2s; }
+.toggle button[aria-pressed="true"] { background: linear-gradient(100deg, #9bd8ff, #cfa6ff); color: #080a12; }
+.stat { padding: 8px 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); }
+.stat.is-active { border-color: rgba(143,180,255,0.6); background: rgba(110,160,255,0.12); }

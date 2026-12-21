@@ -6,7 +6,7 @@ export function Hero() {
   const split = PROFILE.name.lastIndexOf(' ');
   return (
     <section id="top" className="relative pt-28 md:pt-36 pb-10 md:pb-16">
-      <div className="container-narrow grid gap-8 lg:grid-cols-2 items-center">
+      <div className="container-narrow grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center">
         <div className="enter-left flex flex-col gap-6 min-w-0">
           <div className="flex items-center gap-4">
             <span className="ring-photo shrink-0">
@@ -17,8 +17,8 @@ export function Hero() {
               <span className="block text-[color:var(--ink-dim)]">{PROFILE.location}</span>
             </p>
           </div>
-          <h1 className="text-[40px] sm:text-[64px] xl:text-[76px] font-bold tracking-[-0.035em] leading-[1]">
-            {PROFILE.name.slice(0, split)}{' '}
+          <h1 className="text-[38px] sm:text-[60px] lg:text-[52px] xl:text-[64px] font-bold tracking-[-0.035em] leading-[1]">
+            <span className="whitespace-nowrap">{PROFILE.name.slice(0, split)}</span>{' '}
             <span className="gradient-text block w-fit pb-2">{PROFILE.name.slice(split + 1)}</span>
           </h1>
           <p className="text-base md:text-lg text-[color:var(--ink-dim)] max-w-2xl leading-relaxed">{PROFILE.summary}</p>
