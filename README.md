@@ -53,7 +53,7 @@ npm run preview   # preview the dist/ build locally
 │   ├── effects/
 │   │   └── background.js       # vanilla JS: scroll progress bar
 │   ├── components/
-│   │   ├── ui/                 # Icon, Section, Tag, LaneDiagram
+│   │   ├── ui/                 # Icon, Section, Tag
 │   │   └── sections/           # Nav, Hero, Projects, Experience, Skills, About,
 │   │                           # Education, Certifications, Contact, Footer
 │   ├── App.jsx

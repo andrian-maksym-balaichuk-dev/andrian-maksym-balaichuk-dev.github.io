@@ -1,6 +1,5 @@
 import { PROFILE } from '../../data/resume';
 import { Icon } from '../ui/Icon';
-import { LaneDiagram } from '../ui/LaneDiagram';
 
 export function Hero() {
   const split = PROFILE.name.lastIndexOf(' ');
@@ -24,7 +23,8 @@ export function Hero() {
             <a href="#contact" className="btn btn-quiet"><Icon name="Mail" /> Contact</a>
           </div>
         </div>
-        <LaneDiagram />
+        <img src="/photo.png" alt={PROFILE.name} width="420" height="420"
+             className="order-first lg:order-none w-32 h-32 sm:w-44 sm:h-44 lg:w-full lg:h-auto lg:max-w-[420px] lg:justify-self-end aspect-square rounded-2xl object-cover border border-white/15" />
       </div>
     </section>
   );
