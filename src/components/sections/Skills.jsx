@@ -1,39 +1,29 @@
-import { SKILLS } from '../../data/resume';
-import { GlassCard } from '../ui/GlassCard';
-import { SectionHeader } from '../ui/SectionHeader';
-import { Meter } from '../ui/Meter';
+import { SKILLS, TOOLBOX } from '../../data/resume';
+import { Section } from '../ui/Section';
+import { Icon } from '../ui/Icon';
 
 export function Skills() {
+  const tools = TOOLBOX.split(' · ');
   return (
-    <section id="skills" className="relative py-14 sm:py-20 md:py-28">
-      <div className="container-narrow">
-        <SectionHeader
-          eyebrow="03 — Skills"
-          title="Depth where it matters. Breadth where it ships."
-          kicker="The toolbox I reach for. Levels are honest self-assessments — anything ≥85 means I'd be comfortable owning the area on day one."
-        />
-        <div className="grid md:grid-cols-2 gap-5">
-          {SKILLS.map((g, gi) => (
-            <GlassCard key={g.group} className="p-6 md:p-7 reveal" style={{ transitionDelay: `${gi * 70}ms` }}>
-              <div className="flex items-center justify-between mb-5">
-                <div className="text-[15px] font-medium">{g.group}</div>
-                <span className="font-mono text-[11px] text-[color:var(--ink-muted)] tracking-wider uppercase">{g.items.length} items</span>
-              </div>
-              <div className="flex flex-col gap-4">
-                {g.items.map(s => (
-                  <div key={s.name}>
-                    <div className="flex items-baseline justify-between mb-2">
-                      <span className="text-[14px]">{s.name}</span>
-                      <span className="font-mono text-[11px] text-[color:var(--ink-muted)]">{s.level}</span>
-                    </div>
-                    <Meter value={s.level} />
-                  </div>
-                ))}
-              </div>
-            </GlassCard>
+    <>
+      {/* keeps old #cpp links working */}
+      <span id="cpp" />
+      <Section id="skills" eyebrow="03 — Skills" title="Where I have applied them">
+        <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {SKILLS.map((s) => (
+            <div key={s.area} className="card card-hover reveal p-6">
+              <span className="icon-tile"><Icon name={s.icon} size={20} /></span>
+              <dt className="mt-5 text-lg font-semibold tracking-tight">{s.area}</dt>
+              <dd className="mt-2 text-[14px] leading-relaxed text-[color:var(--ink-dim)]">{s.evidence}</dd>
+            </div>
           ))}
+        </dl>
+        <div className="marquee reveal mt-8" aria-label={`Tools: ${TOOLBOX}`} role="img">
+          <div className="marquee-track" aria-hidden="true">
+            {[0, 1].map((copy) => tools.map((t) => <span key={copy + t} className={copy ? 'marquee-copy' : ''}>{t}</span>))}
+          </div>
         </div>
-      </div>
-    </section>
+      </Section>
+    </>
   );
 }

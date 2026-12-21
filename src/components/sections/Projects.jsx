@@ -1,56 +1,75 @@
-import { PROJECTS } from '../../data/resume';
-import { GlassCard } from '../ui/GlassCard';
-import { SectionHeader } from '../ui/SectionHeader';
-import { Spotlight } from '../ui/Spotlight';
-import { Tag } from '../ui/Tag';
+import { PROJECTS, OTHER_PROJECTS, CASE_STUDY } from '../../data/resume';
+import { Section } from '../ui/Section';
+import { Code } from '../ui/Code';
+import { TerminalDemo } from '../ui/TerminalDemo';
 import { Icon } from '../ui/Icon';
 
+const linkClass = 'inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[#6ea8ff]/50 hover:decoration-[color:var(--accent)]';
+
 export function Projects() {
+  const slowest = Math.max(...CASE_STUDY.results.map(([, ms]) => parseFloat(ms)));
   return (
-    <section id="projects" className="relative py-14 sm:py-20 md:py-28">
-      <div className="container-narrow">
-        <SectionHeader
-          eyebrow="05 — Projects"
-          title="Open source &amp; production work."
-          kicker="Production C++ at Sygic / Eurowag and BSH, plus open-source libraries on GitHub."
-        />
-        <div className="grid lg:grid-cols-2 gap-5">
-          {PROJECTS.map((p, i) => (
-            <Spotlight key={p.name} className="rounded-[22px] h-full">
-              <GlassCard className="p-6 md:p-7 reveal h-full flex flex-col" style={{ transitionDelay: `${i * 70}ms` }}>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="font-mono text-[13px] text-[color:var(--ink-dim)] flex items-center gap-2">
-                      <Icon name={p.url ? 'Github' : 'Box'} size={13} />
-                      {p.name}
-                    </div>
-                    <div className="mt-2 text-[18px] font-semibold tracking-tight">{p.tagline}</div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="font-mono text-xl">{p.metric.value}</div>
-                    <div className="eyebrow">{p.metric.label}</div>
-                  </div>
-                </div>
-                <p className="mt-4 text-[14px] text-[color:var(--ink-dim)] leading-relaxed flex-1">{p.description}</p>
-                <div className="mt-5 flex items-center justify-between gap-3 flex-wrap">
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.tags.map(t => <Tag key={t}>{t}</Tag>)}
-                  </div>
-                  {p.url ? (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-[13px] text-[color:var(--ink-dim)] hover:text-white flex items-center gap-1.5 transition">
-                      <Icon name="Github" size={13} /> View repo <Icon name="ArrowUpRight" size={13} />
-                    </a>
-                  ) : (
-                    <span className="text-[12px] font-mono text-[color:var(--ink-muted)]">
-                      internal — {p.name.startsWith('BSH') ? 'BSH' : p.name.startsWith('Sygic') ? 'Sygic / Eurowag' : 'company project'}
-                    </span>
-                  )}
-                </div>
-              </GlassCard>
-            </Spotlight>
-          ))}
-        </div>
+    <Section id="projects" eyebrow="01 — Projects" title="Public C++ work">
+      <div className="grid gap-5 lg:grid-cols-6">
+        {PROJECTS.map((p) => (
+          <article key={p.name} className={`card card-hover reveal p-5 md:p-7 min-w-0 flex flex-col gap-4 ${p.span}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-2xl font-semibold tracking-tight">{p.name}</h3>
+              <span className="eyebrow">{p.status}</span>
+            </div>
+            <p className="text-[15px] leading-relaxed">{p.problem}</p>
+            <p className="text-[14px] text-[color:var(--ink-dim)] leading-relaxed">{p.detail}</p>
+            <div className={`grid gap-3 ${p.examples.length > 1 ? 'md:grid-cols-2' : ''}`}>
+              {p.examples.map((code, i) => <Code key={code} code={code} file={p.files[i]} label={`${p.name} example`} />)}
+            </div>
+            <a href={p.url} target="_blank" rel="noopener noreferrer" className={`${linkClass} text-[14px] mt-auto w-fit`}>
+              <Icon name="Github" size={14} /> View {p.name} on GitHub
+            </a>
+          </article>
+        ))}
       </div>
-    </section>
+
+      <TerminalDemo />
+
+      <article className="card reveal mt-5 p-5 md:p-9">
+        <h3 className="text-2xl font-semibold tracking-tight">{CASE_STUDY.title}</h3>
+        <div className="mt-6 grid gap-8 lg:grid-cols-2 text-[14px] leading-relaxed text-[color:var(--ink-dim)]">
+          <div className="flex flex-col gap-5">
+            <div><h4 className="eyebrow mb-2">Problem</h4><p>{CASE_STUDY.problem}</p></div>
+            <div>
+              <h4 className="eyebrow mb-2">Decisions</h4>
+              <ol className="flex flex-col gap-3">
+                {CASE_STUDY.decisions.map((d, i) => (
+                  <li key={d} className="flex gap-3"><span className="step">{i + 1}</span><span>{d}</span></li>
+                ))}
+              </ol>
+            </div>
+            <div><h4 className="eyebrow mb-2">Trade-off</h4><p>{CASE_STUDY.tradeoff}</p></div>
+          </div>
+          <div>
+            <h4 className="eyebrow mb-3">Measured</h4>
+            <ul className="flex flex-col gap-4">
+              {CASE_STUDY.results.map(([name, time]) => (
+                <li key={name}>
+                  <div className="flex justify-between gap-3 text-[13px]">
+                    <span>{name}</span><span className="font-mono whitespace-nowrap text-[color:var(--ink)]">{time}</span>
+                  </div>
+                  <div className="bar" aria-hidden="true"><span style={{ width: `${Math.max(1.5, (parseFloat(time) / slowest) * 100)}%` }} /></div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[12px]">{CASE_STUDY.method}</p>
+            <a href={CASE_STUDY.source} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-3`}>Benchmarks and raw samples</a>
+          </div>
+        </div>
+      </article>
+
+      <p className="reveal mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-[color:var(--ink-dim)]">
+        <span>Also public:</span>
+        {OTHER_PROJECTS.map((p) => (
+          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className={linkClass}>View {p.name} on GitHub</a>
+        ))}
+      </p>
+    </Section>
   );
 }

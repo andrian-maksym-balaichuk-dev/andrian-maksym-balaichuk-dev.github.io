@@ -2,11 +2,12 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
-import { initScrollBar, initSmoothScroll, initCodeBackground } from './effects/background';
+import { initScrollBar, initSpotlight } from './effects/background';
+import { initEasterEgg } from './effects/easterEgg';
 
 initScrollBar();
-initSmoothScroll();
-initCodeBackground();
+initSpotlight();
+initEasterEgg();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
