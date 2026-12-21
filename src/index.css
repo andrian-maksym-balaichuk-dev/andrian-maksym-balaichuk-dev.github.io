@@ -56,13 +56,13 @@ body {
   to   { transform: translateY(0); opacity: 1; }
 }
 
-/* ---------- 3D fork road ---------- */
-.road-scene { perspective: 700px; height: 220px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
-.road-plane { display: block; width: min(100%, 640px); height: auto; margin: -150px auto 0; transform: rotateX(52deg); transform-origin: 50% 100%; overflow: visible; }
-.road-light { stroke: #fff; stroke-dasharray: 9 200; stroke-dashoffset: 9; animation: road-run 2.8s linear infinite; }
-@keyframes road-run { to { stroke-dashoffset: -100; } }
-@media (prefers-reduced-motion: reduce) { .road-light { display: none; } }
-@media (min-width: 768px) { .road-scene { height: 300px; } .road-plane { margin-top: -200px; } }
+/* ---------- 3D compile pipeline: each stage lifts in turn ---------- */
+.pipeline { perspective: 1100px; }
+.pipeline-stage { transform: rotateX(12deg); animation: stage 6s ease-in-out infinite; }
+@keyframes stage {
+  0%, 30%, 100% { transform: rotateX(12deg); border-color: rgba(255,255,255,0.10); box-shadow: none; }
+  10%, 20% { transform: rotateX(0) translateY(-10px) translateZ(40px); border-color: var(--accent); box-shadow: 0 24px 40px -20px oklch(0.6 0.15 250 / 0.6); }
+}
 
 /* ---------- Scroll progress ---------- */
 .scroll-bar {
