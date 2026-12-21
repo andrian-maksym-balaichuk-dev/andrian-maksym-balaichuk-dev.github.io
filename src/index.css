@@ -31,6 +31,7 @@ html { scroll-behavior: smooth; }
   }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1 !important; transform: none !important; }
+  .pipeline-stage { animation: none !important; transform: none !important; }
 }
 
 /* ---------- Background: one restrained blue glow ---------- */
