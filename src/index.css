@@ -186,3 +186,10 @@ html { scroll-behavior: smooth; }
 .toggle button[aria-pressed="true"] { background: linear-gradient(100deg, #9bd8ff, #cfa6ff); color: #080a12; }
 .stat { padding: 8px 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); }
 .stat.is-active { border-color: rgba(143,180,255,0.6); background: rgba(110,160,255,0.12); }
+
+.spark { position: fixed; z-index: 60; pointer-events: none; font: 600 16px 'JetBrains Mono', monospace; color: #a9c4ff; text-shadow: 0 0 12px #7d8bff; }
+.crash { margin: auto; max-width: min(92vw, 520px); padding: 28px; border-radius: 16px; border: 1px solid rgba(255,107,122,0.6); background: #0b0e17; color: var(--ink); box-shadow: 0 0 80px -20px #ff6b7a; }
+.crash::backdrop { background: rgba(4,5,9,0.8); }
+.crash h2 { font: 600 18px 'JetBrains Mono', monospace; color: #ff8b97; }
+.crash pre { margin: 16px 0; overflow-x: auto; font: 12px/1.7 'JetBrains Mono', monospace; color: var(--ink-dim); }
+.crash p { margin-bottom: 20px; font-size: 14px; }
