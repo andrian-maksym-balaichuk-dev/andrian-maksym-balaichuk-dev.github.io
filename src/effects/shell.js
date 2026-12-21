@@ -3,7 +3,8 @@ export const SECTIONS = ['projects', 'experience', 'skills', 'about', 'education
 
 export function answer(input, steps) {
   const command = input.trim().replace(/\s+/g, ' ').toLowerCase();
-  const step = steps.findIndex((s) => s.command === command);
+  // the "anpcx" prefix is optional: "add fmt" means "anpcx add fmt"
+  const step = steps.findIndex((s) => s.command === command || s.command === `anpcx ${command}`);
   if (step >= 0) return { step };
   if (command === 'help') {
     return { lines: [
@@ -18,6 +19,6 @@ export function answer(input, steps) {
   if (command === 'cv') return { lines: ['downloading the CV…'], go: 'cv' };
   if (command === 'github') return { lines: ['opening GitHub…'], go: 'github' };
   if (command === 'segfault') return { lines: ['oh no…'], go: 'segfault' };
-  if (command.startsWith('anpcx')) return { lines: ['not part of this recording. Type "help" to see what is.'] };
+  if (/^(anpcx|add|run|build)\b/.test(command)) return { lines: ['not part of this recording. Type "help" to see what is.'] };
   return { lines: [`command not found: ${command}. Type "help".`] };
 }
