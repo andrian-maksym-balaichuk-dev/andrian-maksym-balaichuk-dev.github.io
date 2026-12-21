@@ -10,7 +10,7 @@ export const PROFILE = {
   linkedinUrl: "https://www.linkedin.com/in/andrian-maksym-balaichuk/",
   website: "",
   summary:
-    "I’m a Senior C++ Software Engineer specializing in performance-critical software. I work on routing algorithms, cross-platform SDKs and backend services, with a background in embedded systems.",
+    "I’m a Senior C++ Software Engineer specializing in performance-critical software. I work on routing algorithms, cross-platform SDKs and backend services, with a background in embedded systems. I own lane guidance in Sygic’s C++ navigation SDK, from architecture through integration and regression testing.",
   about: [
     "At Sygic, part of Eurowag, my work spans map data processing, graph search, API design and Android integration through JNI. I investigate where the routing engine spends time and how changes affect the routes drivers get. For trucks, that means testing how the engine handles vehicle dimensions, access restrictions and live traffic.",
     "I own features from architecture through implementation, integration and regression testing. One example is the lane guidance module, where I designed how the SDK turns map and route data into lane recommendations at complex junctions.",
