@@ -22,7 +22,7 @@ npm test                             # route search used by the 3D graph
 |---|---|
 | `src/data/resume.js` | All résumé content. Edit this to update the site. |
 | `src/components/sections/` | One component per page section |
-| `src/components/ui/` | Shared pieces: `Section`, `Icon`, `Tag`, `Code`, `RouteGraph` |
+| `src/components/ui/` | Shared pieces: `Section`, `Icon`, `Tag`, `Code`, `RouteGraph`, `TerminalDemo` |
 | `src/index.css` | Design tokens and the few custom styles |
 | `public/` | Photo, favicon, CV |
 

@@ -1,6 +1,7 @@
 import { PROJECTS, OTHER_PROJECTS, CASE_STUDY } from '../../data/resume';
 import { Section } from '../ui/Section';
 import { Code } from '../ui/Code';
+import { TerminalDemo } from '../ui/TerminalDemo';
 import { Icon } from '../ui/Icon';
 
 const linkClass = 'inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[#6ea8ff]/50 hover:decoration-[color:var(--accent)]';
@@ -27,6 +28,8 @@ export function Projects() {
           </article>
         ))}
       </div>
+
+      <TerminalDemo />
 
       <article className="card reveal mt-5 p-5 md:p-9">
         <h3 className="text-2xl font-semibold tracking-tight">{CASE_STUDY.title}</h3>

@@ -181,6 +181,40 @@ cmake --workflow --preset release`,
   },
 ];
 
+// A real session recorded from anpcx. Paths are shortened and most lines trimmed; do not invent new ones.
+export const DEMO = {
+  note: "Replay of a session recorded on 21 December 2026 on an Apple M4. Output is trimmed and playback speed is not real time.",
+  stages: ["Conan", "Configure", "Compile and link"],
+  steps: [
+    {
+      label: "1 · add fmt", command: "anpcx add fmt", time: "4.37 s", stages: ["ran", "not needed", "not needed"],
+      output: [
+        "fmt/12.2.1: Downloaded recipe revision",
+        "fmt/12.2.1: Building from source",
+        "Install finished successfully",
+        "updated hello/anpcx.toml",
+      ],
+    },
+    {
+      label: "2 · first run", command: "anpcx run", time: "1.31 s", stages: ["skipped", "ran", "ran"],
+      output: [
+        "-- Configuring done (1.0s)",
+        "[1/2] Building CXX object main.cpp.o",
+        "[2/2] Linking CXX executable hello",
+        "anpcx: built in 1.15s (configure 0.98s, 2 steps, ccache 0 hit / 1 miss)",
+        "Hello from hello",
+      ],
+    },
+    {
+      label: "3 · build again", command: "anpcx build", time: "11 ms", stages: ["skipped", "skipped", "skipped"],
+      output: [
+        "ninja: no work to do.",
+        "anpcx: built in 0.00s (configure skipped, 0 steps)",
+      ],
+    },
+  ],
+};
+
 // From anpcx docs/ARCHITECTURE.md and docs/performance/BENCHMARKS.md. Update both together.
 export const CASE_STUDY = {
   title: "Case study: skipping work safely in anpcx",
