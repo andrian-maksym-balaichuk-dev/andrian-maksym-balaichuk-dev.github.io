@@ -51,9 +51,9 @@ npm run preview   # preview the dist/ build locally
 │   ├── hooks/
 │   │   └── useReveal.js        # intersection-observer scroll reveal
 │   ├── effects/
-│   │   └── background.js       # vanilla JS: scroll bar, background C++ snippets
+│   │   └── background.js       # vanilla JS: scroll progress bar
 │   ├── components/
-│   │   ├── ui/                 # Icon, GlassCard, Tag, SectionHeader
+│   │   ├── ui/                 # Icon, Section, Tag, LaneDiagram
 │   │   └── sections/           # Nav, Hero, Projects, Experience, Skills, About,
 │   │                           # Education, Certifications, Contact, Footer
 │   ├── App.jsx
@@ -80,6 +80,7 @@ It exports named constants — edit them and the site updates automatically on n
 | `SKILLS` | Skill areas with the work that backs each one |
 | `PROJECTS` | Featured project cards — problem, detail, code example, GitHub URL |
 | `EDUCATION` | Degrees, institutions, periods |
+| `PRINCIPLES` | "How I work" cards |
 | `TOOLBOX` | One-line tool list |
 | `OTHER_PROJECTS` | Secondary project links |
 | `TOP_CERTS` | Featured certifications shown by default |

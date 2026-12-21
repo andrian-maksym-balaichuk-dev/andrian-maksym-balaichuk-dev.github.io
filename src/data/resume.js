@@ -89,6 +89,12 @@ export const SKILLS = [
 
 export const TOOLBOX = "C++17 / 20 / 23 · STL · Boost · CMake · Conan · Google Test · Git · Linux · Python · SQL · Kubernetes · Helm · Azure";
 
+export const PRINCIPLES = [
+  { title: "Own it end to end",       text: "In lane guidance I own architecture and interface design, implementation, integration and regression testing." },
+  { title: "Measure, then decide",    text: "I compare routing changes on repeatable routes: calculation time, road selection and restriction compliance." },
+  { title: "AI agents with rules",    text: "I use coding agents under written rules. My C++ template and anpcx carry agent instructions and skills for style, tests, commits and verification." },
+];
+
 // Examples follow each repository's README; the AsmStudio IR and result are real output.
 export const PROJECTS = [
   {

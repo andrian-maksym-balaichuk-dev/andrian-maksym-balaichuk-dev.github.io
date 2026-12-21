@@ -1,24 +1,30 @@
-import { PROFILE } from '../../data/resume';
-import { SectionHeader } from '../ui/SectionHeader';
+import { PROFILE, PRINCIPLES } from '../../data/resume';
+import { Section } from '../ui/Section';
 
 export function About() {
   return (
-    <section id="about" className="relative py-12 sm:py-16 md:py-20">
+    <>
       {/* keeps old #achievements links working */}
       <span id="achievements" />
-      <div className="container-narrow">
-        <SectionHeader eyebrow="04 — About" title="AI agents and continued study" />
-        <div className="flex flex-col sm:flex-row gap-6 md:gap-10 items-start reveal">
-          <img src="/photo.png" alt={PROFILE.name} loading="lazy" width="220" height="220"
-               className="w-40 h-40 md:w-[220px] md:h-[220px] shrink-0 rounded-[22px] object-cover border border-white/15" />
-          <div className="flex flex-col gap-3 max-w-2xl text-[15px] leading-relaxed text-[color:var(--ink-dim)]">
-            <p>I use AI coding agents as part of my engineering practice and write the rules they work under. My C++ template and anpcx include agent instructions and skills for code style, tests, commits and verification.</p>
-            <p>I keep learning AI and agent automation, and I am studying for a master’s degree in computer science in Bratislava alongside my engineering work.</p>
-            <p>I am part of Argon, a small Slovakia-based team shipping tools like Seedfast CLI.</p>
-            <p>English B2 · Slovak B2</p>
-          </div>
+      <Section id="about" eyebrow="04 — About" title="How I work">
+        <div className="grid md:grid-cols-3 gap-4">
+          {PRINCIPLES.map((p) => (
+            <article key={p.title} className="card reveal p-5">
+              <h3 className="text-base font-semibold tracking-tight">{p.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-[color:var(--ink-dim)]">{p.text}</p>
+            </article>
+          ))}
         </div>
-      </div>
-    </section>
+        <div className="reveal mt-8 flex flex-col sm:flex-row gap-5 sm:items-center">
+          <img src="/photo.png" alt={PROFILE.name} loading="lazy" width="112" height="112"
+               className="w-28 h-28 shrink-0 rounded-xl object-cover border border-white/15" />
+          <p className="text-[14px] leading-relaxed text-[color:var(--ink-dim)] max-w-2xl">
+            I keep learning AI and agent automation, and I am studying for a master’s degree in computer science in Bratislava
+            alongside my engineering work. I am part of Argon, a small Slovakia-based team shipping tools like Seedfast CLI.
+            <span className="block mt-2">English B2 · Slovak B2</span>
+          </p>
+        </div>
+      </Section>
+    </>
   );
 }
