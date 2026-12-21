@@ -10,7 +10,7 @@ export function Hero() {
         <div className="enter-left flex flex-col gap-6 min-w-0">
           <div className="flex items-center gap-4">
             <span className="ring-photo shrink-0">
-              <img src="/photo.png" alt={PROFILE.name} width="112" height="112" className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover" />
+              <img src="/photo.jpg" alt={PROFILE.name} width="112" height="112" className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover" />
             </span>
             <p className="text-base md:text-lg font-medium">
               <span className="block text-[color:var(--accent)]">{PROFILE.role}</span>

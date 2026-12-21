@@ -32,7 +32,7 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .enter-left, .enter-right, .ns { animation: none !important; }
-  .backdrop::after, .ring-photo, .timeline-dot, .marquee-track { animation: none !important; }
+  .backdrop::after, .ring-photo::before, .timeline-dot, .marquee-track { animation: none !important; }
   .marquee-track { width: auto; flex-wrap: wrap; gap: 8px 0; }
   .marquee-track .marquee-copy { display: none; }
   .demo-caret { display: none; }
@@ -121,9 +121,10 @@ html { scroll-behavior: smooth; }
 .gradient-text { background: linear-gradient(100deg, #8fd3ff, #8aa4ff 50%, #c99bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .icon-tile { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #cfe0ff; border: 1px solid rgba(130,170,255,0.3); background: linear-gradient(150deg, rgba(110,160,255,0.25), rgba(170,120,255,0.10)); }
 .step { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 999px; font: 500 11px 'JetBrains Mono', monospace; color: #cfe0ff; background: rgba(110,160,255,0.2); }
-.ring-photo { display: block; padding: 3px; border-radius: 999px; background: conic-gradient(from var(--spin, 0deg), #8fd3ff, #8aa4ff, #c99bff, #8fd3ff); animation: spin 6s linear infinite; box-shadow: 0 0 40px -8px #7d8bff; }
-@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes spin { to { --spin: 360deg; } }
+.ring-photo { position: relative; display: block; padding: 3px; border-radius: 999px; box-shadow: 0 0 40px -8px #7d8bff; }
+.ring-photo::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(#8fd3ff, #8aa4ff, #c99bff, #8fd3ff); animation: spin 6s linear infinite; }
+.ring-photo img { position: relative; }
+@keyframes spin { to { transform: rotate(1turn); } }
 
 .window { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.10); background: #070a11; }
 .window-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); }
