@@ -3,7 +3,7 @@
 Portfolio of Andrian-Maksym Balaichuk, Senior C++ Software Engineer.
 **[Live site](https://andrian-maksym-balaichuk-dev.github.io)**
 
-A static single-page site: React 18, Vite 6, Tailwind CSS 3, no backend.
+A static single-page site: React 18, Vite 6, Tailwind CSS 3 and three.js, no backend.
 
 ## Run
 
@@ -13,6 +13,7 @@ Node 20, the version CI uses.
 npm ci
 npm run dev                          # http://localhost:5173
 npm run build && npm run preview     # check the production build
+npm test                             # route search used by the 3D graph
 ```
 
 ## Layout
@@ -21,7 +22,7 @@ npm run build && npm run preview     # check the production build
 |---|---|
 | `src/data/resume.js` | All résumé content. Edit this to update the site. |
 | `src/components/sections/` | One component per page section |
-| `src/components/ui/` | Shared pieces: `Section`, `Icon`, `Tag` |
+| `src/components/ui/` | Shared pieces: `Section`, `Icon`, `Tag`, `Code`, `RouteGraph` |
 | `src/index.css` | Design tokens and the few custom styles |
 | `public/` | Photo, favicon, CV |
 
@@ -30,6 +31,7 @@ npm run build && npm run preview     # check the production build
 - **Content is separate from layout.** Copy changes do not touch components.
 - **No router.** One page with anchor links, so GitHub Pages needs no fallback.
 - **Named icon imports.** New icons are added in `Icon.jsx`, which keeps the bundle small.
+- **three.js loads on demand,** only on desktop screens that allow motion.
 - **Reduced motion is respected.** Reveal effects and smooth scrolling switch off.
 
 ## Deploy

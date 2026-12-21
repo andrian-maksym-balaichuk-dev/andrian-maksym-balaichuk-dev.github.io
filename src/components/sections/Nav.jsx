@@ -64,9 +64,9 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40">
-      <div className="border-b border-white/10 bg-[#07090f]/90 backdrop-blur">
-        <nav className="container-narrow h-16 flex items-center gap-4">
+    <header className="fixed top-3 left-0 right-0 z-40">
+      <div className="container-narrow">
+        <nav className="nav-bar h-14 pl-5 pr-2 flex items-center gap-4 rounded-full">
           <a href="#top" className="flex items-baseline min-w-0 text-sm font-semibold tracking-tight">
             <span className="truncate">{PROFILE.name}</span>
             {active && active !== 'top' && (

@@ -83,15 +83,15 @@ export const EXPERIENCE = [
 ];
 
 export const SKILLS = [
-  { area: "Android integration", evidence: "JNI bindings and native object lifetime" },
-  { area: "Lane guidance",       evidence: "architecture, interfaces and regression testing of a C++ SDK module" },
-  { area: "Routing performance", evidence: "graph traversal profiling and route comparison for cars and trucks" },
-  { area: "Map data",            evidence: "geographic datasets indexed for routing, delivered through CI/CD" },
-  { area: "Embedded tooling",    evidence: "Conan packaging for board support modules" },
-  { area: "Hardware interfaces", evidence: "C++ layer over GPIO, I²C/SPI, timers and non-volatile storage" },
-  { area: "Library design",      evidence: "multi-signature type erasure in function_wrapper" },
-  { area: "AI coding agents",    evidence: "repository rules and task skills for C++ style, tests, commits and verification" },
-  { area: "Mentoring",           evidence: "code reviews and junior developer support at BSH" },
+  { area: "Android integration", icon: "Smartphone", evidence: "JNI bindings and native object lifetime" },
+  { area: "Lane guidance",       icon: "Route", evidence: "architecture, interfaces and regression testing of a C++ SDK module" },
+  { area: "Routing performance", icon: "Gauge", evidence: "graph traversal profiling and route comparison for cars and trucks" },
+  { area: "Map data",            icon: "Map", evidence: "geographic datasets indexed for routing, delivered through CI/CD" },
+  { area: "Embedded tooling",    icon: "Package", evidence: "Conan packaging for board support modules" },
+  { area: "Hardware interfaces", icon: "Cpu", evidence: "C++ layer over GPIO, I²C/SPI, timers and non-volatile storage" },
+  { area: "Library design",      icon: "Boxes", evidence: "multi-signature type erasure in function_wrapper" },
+  { area: "AI coding agents",    icon: "Bot", evidence: "repository rules and task skills for C++ style, tests, commits and verification" },
+  { area: "Mentoring",           icon: "Users", evidence: "code reviews and junior developer support at BSH" },
 ];
 
 export const TOOLBOX = "C++17 / 20 / 23 · STL · Boost · CMake · Conan · Google Test · Git · Linux · Python · SQL · Kubernetes · Helm · Azure";
@@ -100,6 +100,8 @@ export const TOOLBOX = "C++17 / 20 / 23 · STL · Boost · CMake · Conan · Goo
 export const PROJECTS = [
   {
     name: "anpcx",
+    span: "lg:col-span-3",
+    files: ["terminal"],
     url: "https://github.com/andrian-maksym-balaichuk-dev/anpcx",
     status: "In development · unreleased",
     problem: "Aiming to be for C++ what uv is for Python: one tool to create, add dependencies, build, run and test.",
@@ -114,6 +116,8 @@ anpcx test`,
   },
   {
     name: "function_wrapper",
+    span: "lg:col-span-3",
+    files: ["add.cpp"],
     url: "https://github.com/andrian-maksym-balaichuk-dev/function_wrapper",
     status: "Header-only · C++17",
     problem: "One stored callable, multiple declared signatures.",
@@ -132,6 +136,8 @@ float r2 = add(1.f, 2.f);`,
   },
   {
     name: "AsmStudio",
+    span: "lg:col-span-4",
+    files: ["sum.cpp", "sum.ir"],
     url: "https://github.com/andrian-maksym-balaichuk-dev/asm_studio",
     status: "Compiler playground",
     problem: "Makes the path from source to control flow and execution visible.",
@@ -160,6 +166,8 @@ sum.whileLoop(i < int64_t(10), [&] {
   },
   {
     name: "cpp-cmake-conan",
+    span: "lg:col-span-2",
+    files: ["terminal"],
     url: "https://github.com/andrian-maksym-balaichuk-dev/cpp-cmake-conan",
     status: "Project template · C++23",
     problem: "A starting point for C++ projects, from small tools to large codebases.",

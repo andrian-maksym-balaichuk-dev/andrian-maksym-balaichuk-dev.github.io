@@ -1,12 +1,14 @@
 import {
   ArrowUpRight, BadgeCheck, Briefcase, Building2, Check, ChevronDown, ChevronUp, Copy, Download,
-  FolderGit2, Github, GraduationCap, Layers, Linkedin, Mail, MapPin, Menu, Phone, User, X,
+  Bot, Boxes, Cpu, FolderGit2, Gauge, Github, GraduationCap, Languages, Layers, Linkedin, Mail, Map as MapIcon, MapPin,
+  Menu, Package, Phone, Route, Smartphone, User, Users, X,
 } from 'lucide-react';
 
 // Named imports keep the rest of lucide out of the bundle: add new icons here.
 const icons = {
   ArrowUpRight, BadgeCheck, Briefcase, Building2, Check, ChevronDown, ChevronUp, Copy, Download,
-  FolderGit2, Github, GraduationCap, Layers, Linkedin, Mail, MapPin, Menu, Phone, User, X,
+  Bot, Boxes, Cpu, FolderGit2, Gauge, Github, GraduationCap, Languages, Layers, Linkedin, Mail, Map: MapIcon, MapPin,
+  Menu, Package, Phone, Route, Smartphone, User, Users, X,
 };
 
 export function Icon({ name, size = 16, className = '' }) {

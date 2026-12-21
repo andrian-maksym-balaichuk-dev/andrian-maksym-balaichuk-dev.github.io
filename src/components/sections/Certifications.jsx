@@ -7,11 +7,12 @@ export function Certifications() {
   const [showAll, setShowAll] = useState(false);
   return (
     <Section id="certifications" eyebrow="06 — Certifications" title="Certifications">
-      <ul className="grid sm:grid-cols-2 gap-x-8">
+      <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {(showAll ? CERTIFICATIONS : TOP_CERTS).map((c) => (
-          <li key={c.name} className="border-b border-white/10 py-3">
-            <div className="text-[14px] leading-snug">{c.name}</div>
-            <div className="font-mono text-[11px] text-[color:var(--ink-muted)] mt-1">{c.issuer}</div>
+          <li key={c.name} className="card card-hover p-4 flex gap-3">
+            <Icon name="BadgeCheck" size={18} className="shrink-0 self-start text-[color:var(--accent)]" />
+            <div><div className="text-[14px] leading-snug">{c.name}</div>
+            <div className="font-mono text-[11px] text-[color:var(--ink-muted)] mt-1">{c.issuer}</div></div>
           </li>
         ))}
       </ul>

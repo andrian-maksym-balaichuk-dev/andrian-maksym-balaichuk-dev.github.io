@@ -18,7 +18,7 @@ export function Contact() {
   ];
   return (
     <Section id="contact" eyebrow="07 — Contact" title="Get in touch">
-      <div className="reveal">
+      <div className="card contact-panel reveal p-6 md:p-10">
         <p className="text-base md:text-lg text-[color:var(--ink-dim)] max-w-2xl leading-relaxed">
           For questions about C++ tooling, routing or SDK integration, email me or connect on LinkedIn.
         </p>
