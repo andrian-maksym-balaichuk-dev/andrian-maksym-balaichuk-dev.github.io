@@ -1,9 +1,12 @@
-# andrian-maksym-balaichuk-dev.github.io
+![Andrian Balaichuk — engineering portfolio](cover.svg)
 
-Portfolio of Andrian-Maksym Balaichuk, Senior C++ Software Engineer.
-**[Live site](https://andrian-maksym-balaichuk-dev.github.io)**
+**[Explore the live portfolio →](https://andrian-maksym-balaichuk-dev.github.io/)**
 
-A static single-page site: React 18, Vite 6, Tailwind CSS 3 and three.js, no backend.
+Andrian-Maksym Balaichuk · Senior C++ Software Engineer
+
+A static React site with an interactive 3D route graph. The résumé lives in one data file and the visualization loads on demand. The site uses React 18, Vite 6, Tailwind CSS 3 and three.js.
+
+[Run locally](#run) · [Project layout](#layout) · [Design decisions](#design-decisions) · [Deployment](#deploy)
 
 ## Run
 
