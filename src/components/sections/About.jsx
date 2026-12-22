@@ -4,9 +4,9 @@ import { Icon } from '../ui/Icon';
 
 export function About() {
   const facts = [
-    ['GraduationCap', 'I am studying for a master’s degree in computer science in Bratislava alongside my engineering work.'],
+    ['GraduationCap', 'I am studying for a master’s degree in informatics in Bratislava alongside my engineering work.'],
     ['Users', 'I am part of Argon, a small Slovakia-based team shipping tools like Seedfast CLI.'],
-    ['Mail', 'English B2 · Slovak B2'],
+    ['Mail', 'English B2 · Slovak B2 · Ukrainian native · Polish elementary'],
   ];
   const icons = ['Route', 'Gauge', 'Cpu', 'Boxes', 'Bot'];
   return (

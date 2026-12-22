@@ -24,7 +24,7 @@ export function Hero() {
           <p className="text-base md:text-lg text-[color:var(--ink-dim)] max-w-2xl leading-relaxed">{PROFILE.summary}</p>
           <div className="flex flex-wrap items-center gap-3">
             <a href="#projects" className="btn btn-primary"><Icon name="Github" /> View C++ projects</a>
-            <a href="/My Resume.pdf" download className="btn btn-quiet"><Icon name="Download" /> Download CV</a>
+            <a href="/Andrian-Maksym-Balaichuk-CV.pdf" download className="btn btn-quiet"><Icon name="Download" /> Download CV</a>
             <a href="#contact" className="btn btn-quiet"><Icon name="Mail" /> Contact</a>
           </div>
         </div>

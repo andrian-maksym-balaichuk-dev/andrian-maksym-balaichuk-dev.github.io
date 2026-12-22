@@ -42,3 +42,7 @@ Pull requests build only.
 ## License
 
 All rights reserved. The code is open for reference; the text, photo and CV belong to the author. See [LICENSE](LICENSE).
+
+## Agent skills
+
+This repository uses [cpp-skills](https://github.com/andrian-maksym-balaichuk-dev/cpp-skills). Coding agents follow the rule in [CLAUDE.md](CLAUDE.md).
