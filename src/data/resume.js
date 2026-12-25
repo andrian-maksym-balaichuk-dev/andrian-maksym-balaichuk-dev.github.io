@@ -24,7 +24,7 @@ export const EXPERIENCE = [
   {
     company: "Sygic / Eurowag",
     location: "Bratislava, Slovakia",
-    blurb: "Global navigation software company.",
+    blurb: "Part of Eurowag. GPS navigation software for drivers, fleets and automotive partners.",
     positions: [
       {
         role: "Senior C++ Developer (Sygic)",
@@ -54,7 +54,7 @@ export const EXPERIENCE = [
     company: "BSH Drives and Pumps",
     location: "Košice, Slovakia",
     blurb:
-      "Subsidiary of BSH Bosch und Siemens Hausgeräte — embedded C++ for one of the world's largest home-appliance manufacturers. Worked across BSP / HAL, appliance UX/UI, and internal C++ tooling. Promoted from Junior to Middle over three years.",
+      "Subsidiary of BSH Hausgeräte, a Bosch Group home appliance manufacturer. Worked across BSP / HAL, appliance UX/UI and internal C++ tooling. Promoted from Junior to Middle.",
     positions: [
       {
         role: "Middle C++ Software Developer",
@@ -70,7 +70,7 @@ export const EXPERIENCE = [
       },
       {
         role: "Junior C++ Software Developer",
-        period: "06/2022 — 06/2024",
+        period: "05/2023 — 06/2024",
         bullets: [
           "Implemented embedded C++ features in production firmware under mentorship — following engineering best practices and BSH internal standards.",
           "Diagnosed and fixed bugs across assigned modules; contributed to module maintenance and platform stability.",
@@ -94,7 +94,7 @@ export const SKILLS = [
   { area: "Mentoring",           icon: "Users", evidence: "code reviews and junior developer support at BSH" },
 ];
 
-export const TOOLBOX = "C++17 / 20 / 23 · STL · Boost · CMake · Conan · Google Test · Git · Linux · Python · SQL · Kubernetes · Helm · Azure";
+export const TOOLBOX = "C++17 / 20 / 23 · STL · Boost · CMake · Conan · Google Test · Git · Linux · Python · SQL · Kubernetes · Helm · Azure DevOps";
 
 // Examples follow each repository's README; the AsmStudio IR and result are real output.
 export const PROJECTS = [
